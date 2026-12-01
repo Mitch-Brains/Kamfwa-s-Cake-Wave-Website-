@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ settings.get('business_name', "Kamfwa's cake wave") }} · Cakes for your moments{% endblock %}</title>
+  <meta name="description" content="{{ settings.get('hero_text', 'Thoughtful, handcrafted cakes for every celebration in Lusaka, Zambia.') }}">
+  <meta property="og:title" content="{{ self.title() }}"><meta property="og:description" content="{{ settings.get('hero_text', '') }}"><meta property="og:type" content="website">
+  <meta name="theme-color" content="#fff8f2"><link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
+</head>
+<body>
+<header class="site-header"><a class="brand" href="{{ url_for('home') }}">{% if settings.get('logo_image') %}<img class="brand-logo" src="{{ url_for('uploaded_file',filename=settings.get('logo_image')) }}" alt="">{% else %}<span class="brand-mark">✿</span>{% endif %}<span>{{ settings.get('business_name', "Kamfwa's cake wave") }}<small>BAKED FOR YOUR MOMENTS</small></span></a>
+  <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+  <nav class="main-nav"><a href="{{ url_for('catalogue') }}">Cake inspirations</a><a href="{{ url_for('home') }}#about">Our story</a><a href="{{ url_for('home') }}#contact">Contact</a><a class="nav-order" href="https://wa.me/{{ settings.get('whatsapp','')|wa_number }}" target="_blank" rel="noopener">Let’s chat <span>↗</span></a></nav>
+</header>
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+<main>{% block content %}{% endblock %}</main>
+<footer class="site-footer"><div><a class="brand footer-brand" href="{{ url_for('home') }}">{% if settings.get('logo_image') %}<img class="brand-logo" src="{{ url_for('uploaded_file',filename=settings.get('logo_image')) }}" alt="">{% else %}<span class="brand-mark">✿</span>{% endif %}<span>{{ settings.get('business_name', "Kamfwa's cake wave") }}<small>BAKED FOR YOUR MOMENTS</small></span></a><p>Thoughtful cakes, made with care in Lusaka.</p></div><div class="footer-links"><a href="{{ url_for('catalogue') }}">Browse cakes</a><a href="{{ url_for('home') }}#about">Our story</a><a href="{{ url_for('home') }}#contact">Get in touch</a></div><div class="footer-note">© {{ year }} {{ settings.get('business_name',"Kamfwa's cake wave") }}<br><span>Made with a little extra sweetness.</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/{{ settings.get('whatsapp','')|wa_number }}" target="_blank" rel="noopener" aria-label="Message us on WhatsApp">◉</a>
+<script src="{{ url_for('static', filename='js/site.js') }}" defer></script>
+</body></html>

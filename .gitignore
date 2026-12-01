@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.py[cod]
+instance/*.db
+uploads/*
+!uploads/.gitkeep
+.venv/
+https:/

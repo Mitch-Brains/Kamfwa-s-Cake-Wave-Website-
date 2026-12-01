@@ -1,0 +1,15 @@
+document.addEventListener('DOMContentLoaded',()=>{
+  const menu=document.querySelector('.menu-toggle');
+  const nav=document.querySelector('.main-nav');
+  if(menu&&nav)menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});
+  const chips=[...document.querySelectorAll('.filter-chip')];
+  const cards=[...document.querySelectorAll('#cake-grid .cake-card')];
+  const empty=document.querySelector('.empty-state');
+  chips.forEach(chip=>chip.addEventListener('click',()=>{
+    chips.forEach(item=>item.classList.remove('active'));chip.classList.add('active');
+    let shown=0;cards.forEach(card=>{const match=chip.dataset.filter==='all'||card.dataset.category===chip.dataset.filter;card.hidden=!match;if(match)shown++});
+    if(empty)empty.hidden=shown>0;
+  }));
+  const photo=document.getElementById('photo'),preview=document.getElementById('preview'),copy=document.getElementById('upload-copy');
+  if(photo&&preview)photo.addEventListener('change',()=>{const file=photo.files&&photo.files[0];if(file){preview.src=URL.createObjectURL(file);preview.hidden=false;if(copy)copy.hidden=true}});
+});
