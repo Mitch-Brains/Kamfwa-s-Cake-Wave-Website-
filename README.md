@@ -1,56 +1,62 @@
 # Kamfwa's cake wave
 
-A mobile-first cake inspiration catalogue with a baker-friendly admin area and WhatsApp enquiries. The sample catalogue is seeded automatically on the first run; the illustrated cakes are original local demo artwork, not photographs of products for sale.
+A static cake inspiration catalogue for Netlify. The live site has no admin login, server, database, or upload form. Cake listings and business details are kept in simple JSON files, so the owner can send a price list and photos and you can update the files and redeploy.
 
-## Run locally
+## What gets published
 
-1. Install Python 3.10 or newer.
-2. Create and activate a virtual environment, then install the packages:
+Netlify publishes only the generated `dist/` folder. It contains the homepage, catalogue, one readable page per visible cake, images, sitemap, and not-found page. The build uses Python and Jinja templates to create these files; no server or backend runs on the deployed site. WhatsApp order links include the live cake page URL.
 
-   ```sh
-   python3 -m venv .venv
-   source .venv/bin/activate
-   pip install -r requirements.txt
-   ```
+## Update the catalogue from a price list
 
-3. Copy `.env.example` to `.env`. Set a private `SECRET_KEY`, `ADMIN_USERNAME`, and `ADMIN_PASSWORD` before using the admin area. The initial development defaults are `admin` / `ChangeMe123!` when environment values are absent.
-4. Start the site:
+Edit these files:
 
-   ```sh
-   python app.py
-   ```
+- `data/cakes.json`: cake names, slugs, descriptions, categories, prices, featured/visible flags, and photo filenames.
+- `data/categories.json`: the occasion filters shown on the catalogue.
+- `data/settings.json`: business name, WhatsApp number, homepage copy, contact details, order policy, and currency.
+- `data/images/`: add the cake photo files named in `cakes.json`.
 
-5. Visit `http://127.0.0.1:5000`. Sign in at `/admin` with the credentials configured in `.env`.
+The WhatsApp number can be written as a local Zambian number such as `0777041165` or international form `260777041165`. The site converts a local number to the international format needed by WhatsApp.
 
-The first launch creates `instance/cakes.db`, eight cake occasions, the starter settings, and twelve sample inspirations. Uploaded photos are resized and converted to WebP in `uploads/`.
+Cake prices are ZMW and use the currency symbol set in `settings.json`. Cake `slug` values should be unique and URL friendly (for example `birthday-chocolate-drip`). The `category` value must match a category name exactly. Set `visible` to `false` to omit a cake from the public site. Set `featured` to `true` to promote it on the homepage.
 
-## Baker’s corner
+For a photo, copy the image into `data/images/` and set its filename in the cake's `image` field, for example:
 
-- `/admin`: sign in to the private dashboard.
-- Add or edit a cake, upload a photo, set its price and occasion, and choose whether it is visible or featured.
-- Hide cakes to archive them; hidden entries remain editable and can be shown again.
-- `/admin/categories`: add occasions. An occasion can be removed after its cakes are moved to another group.
-- `/admin/settings`: update the business and baker details, WhatsApp number, contact details, homepage copy, currency, and order policies.
-- Sign out using the button in the dashboard.
+```json
+{
+  "name": "Chocolate Drip Celebration",
+  "slug": "chocolate-drip-celebration",
+  "category": "Birthday",
+  "description": "Rich chocolate cake finished with a glossy drip.",
+  "price": 450,
+  "featured": true,
+  "visible": true,
+  "image": "chocolate-drip.webp"
+}
+```
 
-The starter admin credentials are only for local setup. Change them in `.env` before deployment and use a long random `SECRET_KEY`. Because the app reads the admin account on first database initialization, changing `ADMIN_PASSWORD` after the first run does not change an existing account; reset the password hash in the database or contact your deployer if you need to recover access.
+If `image` is blank, the site displays an original illustrated demo cake instead.
 
-## Customer ordering
+## Build and preview locally
 
-The catalogue lives at `/cakes`; each public cake has a readable `/cakes/<name>` URL. The WhatsApp message includes the inspiration name, displayed price, absolute cake page URL, and a request to discuss customisation and availability. Set the WhatsApp number in Business details using a local Zambian number such as `0777041165` or its international form, such as `260777041165`. Local numbers are converted automatically for WhatsApp links.
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python build_static.py
+```
 
-Displayed cakes are inspirations. Customers confirm flavour, size, date, availability, final price, and collection/delivery details with the baker. The 24-hour advance-order reminder is displayed prominently. The site does not take payments.
+The finished site is in `dist/`. To preview it locally, run `python3 -m http.server 8000 --directory dist` and visit `http://127.0.0.1:8000`.
 
-## Database and deployment
+## Deploy to Netlify
 
-The runnable application uses a relational SQLite database by default so a small bakery can get started without provisioning a database server. The schema is in `database/schema.sql`; `app.py` initializes it automatically. For a production host, use a persistent disk for `instance/` and `uploads/`, configure environment variables, serve the app behind a WSGI server such as Gunicorn and an HTTPS reverse proxy, set `COOKIE_SECURE=true`, and back up both the database and image folder. Example command after installing Gunicorn: `gunicorn app:app`.
+1. Push this repository to GitHub.
+2. In Netlify, create a new site by importing that Git repository.
+3. Netlify reads `netlify.toml`: the build command is `python3 build_static.py`, and the publish folder is `dist`.
+4. Set the `SITE_URL` build environment variable to the deployed site’s primary URL (for example, `https://your-site.netlify.app`) if Netlify has not already provided its `URL` variable.
+5. Deploy. Later, update the JSON and photos from the owner’s price list and push the changes; Netlify rebuilds the public pages.
 
-SQLite is a deliberate first-deployment choice here; the Python data layer currently uses SQLite-specific SQL and does not yet accept a MySQL connection URL. A MySQL deployment requires adapting that layer and applying a MySQL migration before changing database infrastructure. Never point this app at a transient filesystem if cake photos and edits must persist across restarts.
+The site does not collect customer accounts or payments. Customers browse inspirations, then use WhatsApp to confirm flavour, size, date, availability, final price, and collection or delivery. The 24-hour advance-order notice is editable in `data/settings.json`.
 
-## Public routes and basic SEO
+## Tests
 
-- `/`, `/cakes`, `/cakes/<slug>`
-- `/api/cakes`, `/api/cakes/<slug>`, `/api/categories`, `/api/settings`
-- `/sitemap.xml`, `/robots.txt`
-
-Admin mutations are protected by a hashed-password session, authentication checks, CSRF tokens, parameterized database queries, upload size/format checks, and image decoding/re-encoding. The app has no customer account or online-payment flow.
+Run the static build checks with `python -m unittest discover -s tests -v`. They verify generated catalogue and cake pages, WhatsApp links, Netlify output, and SEO files.

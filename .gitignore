@@ -2,6 +2,7 @@
 __pycache__/
 *.py[cod]
 instance/*.db
+dist/
 uploads/*
 !uploads/.gitkeep
 .venv/

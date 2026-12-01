@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Anniversary",
+    "slug": "anniversary"
+  },
+  {
+    "name": "Baby Shower",
+    "slug": "baby-shower"
+  },
+  {
+    "name": "Birthday",
+    "slug": "birthday"
+  },
+  {
+    "name": "Children's Cakes",
+    "slug": "children-s-cakes"
+  },
+  {
+    "name": "Corporate",
+    "slug": "corporate"
+  },
+  {
+    "name": "Graduation",
+    "slug": "graduation"
+  },
+  {
+    "name": "Other",
+    "slug": "other"
+  },
+  {
+    "name": "Wedding",
+    "slug": "wedding"
+  }
+]

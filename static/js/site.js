@@ -2,6 +2,10 @@ document.addEventListener('DOMContentLoaded',()=>{
   const menu=document.querySelector('.menu-toggle');
   const nav=document.querySelector('.main-nav');
   if(menu&&nav)menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});
+  document.querySelectorAll('.detail-order[data-cake-name]').forEach(link=>link.addEventListener('click',()=>{
+    const message=`Hello! I would like to enquire about the ${link.dataset.cakeName} cake inspiration.\n\nDisplayed price: ${link.dataset.cakePrice}\n\nCake page: ${window.location.href}\n\nI would like to discuss the design, customisation and availability.`;
+    const target=new URL(link.href);target.searchParams.set('text',message);link.href=target.toString();
+  }));
   const chips=[...document.querySelectorAll('.filter-chip')];
   const cards=[...document.querySelectorAll('#cake-grid .cake-card')];
   const empty=document.querySelector('.empty-state');

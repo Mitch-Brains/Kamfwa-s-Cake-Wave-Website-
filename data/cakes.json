@@ -1,0 +1,134 @@
+[
+  {
+    "name": "Chocolate Drip Celebration",
+    "slug": "chocolate-drip-celebration",
+    "description": "Rich chocolate cake finished with glossy drip and a celebratory sprinkle of colour.",
+    "price": 450.0,
+    "category": "Birthday",
+    "featured": true,
+    "visible": true,
+    "image": "",
+    "sort_order": 0
+  },
+  {
+    "name": "Blush Rose Cake",
+    "slug": "blush-rose-cake",
+    "description": "Soft blush buttercream with delicate piped roses for a romantic celebration.",
+    "price": 520.0,
+    "category": "Anniversary",
+    "featured": true,
+    "visible": true,
+    "image": "",
+    "sort_order": 0
+  },
+  {
+    "name": "Golden Wedding Elegance",
+    "slug": "golden-wedding-elegance",
+    "description": "An elegant tiered design with warm gold details and fresh floral styling.",
+    "price": 1800.0,
+    "category": "Wedding",
+    "featured": true,
+    "visible": true,
+    "image": "85743e918928329066c1bd30.webp",
+    "sort_order": 0
+  },
+  {
+    "name": "Rainbow Party Cake",
+    "slug": "rainbow-party-cake",
+    "description": "Bright rainbow layers and cheerful decorations for a day full of smiles.",
+    "price": 600.0,
+    "category": "Children's Cakes",
+    "featured": false,
+    "visible": true,
+    "image": "",
+    "sort_order": 0
+  },
+  {
+    "name": "Little Star Baby Shower",
+    "slug": "little-star-baby-shower",
+    "description": "Gentle pastel tones and sweet star details for welcoming someone special.",
+    "price": 550.0,
+    "category": "Baby Shower",
+    "featured": false,
+    "visible": true,
+    "image": "",
+    "sort_order": 0
+  },
+  {
+    "name": "Graduation Gold",
+    "slug": "graduation-gold",
+    "description": "A polished graduation design with a cap topper and golden accents.",
+    "price": 500.0,
+    "category": "Graduation",
+    "featured": false,
+    "visible": true,
+    "image": "",
+    "sort_order": 0
+  },
+  {
+    "name": "Strawberry Dream",
+    "slug": "strawberry-dream",
+    "description": "A light, lovely celebration cake with strawberry-inspired details.",
+    "price": 480.0,
+    "category": "Birthday",
+    "featured": false,
+    "visible": true,
+    "image": "",
+    "sort_order": 0
+  },
+  {
+    "name": "Classic White Tier",
+    "slug": "classic-white-tier",
+    "description": "Timeless white-on-white styling with fine texture and graceful tiers.",
+    "price": 1600.0,
+    "category": "Wedding",
+    "featured": false,
+    "visible": true,
+    "image": "",
+    "sort_order": 0
+  },
+  {
+    "name": "Blue Ocean Birthday",
+    "slug": "blue-ocean-birthday",
+    "description": "A playful ocean-inspired design in blues, waves and tiny sea details.",
+    "price": 580.0,
+    "category": "Children's Cakes",
+    "featured": false,
+    "visible": true,
+    "image": "",
+    "sort_order": 0
+  },
+  {
+    "name": "Corporate Celebration",
+    "slug": "corporate-celebration",
+    "description": "A clean, custom-branded cake idea for team milestones and company events.",
+    "price": 650.0,
+    "category": "Corporate",
+    "featured": false,
+    "visible": true,
+    "image": "",
+    "sort_order": 0
+  },
+  {
+    "name": "Lemon Garden Cake",
+    "slug": "lemon-garden-cake",
+    "description": "A fresh botanical look with soft greens and a sunny lemon finish.",
+    "price": 500.0,
+    "category": "Other",
+    "featured": false,
+    "visible": true,
+    "image": "",
+    "sort_order": 0
+  },
+  {
+    "name": "Pretty in Pink",
+    "slug": "pretty-in-pink",
+    "description": "Pink buttercream swirls and a personal message make this a lovely birthday centrepiece.",
+    "price": 470.0,
+    "category": "Birthday",
+    "featured": false,
+    "visible": true,
+    "image": "",
+    "sort_order": 0
+  }
+]
