@@ -4,7 +4,7 @@ A static cake inspiration catalogue for Netlify. The live site has no admin logi
 
 ## What gets published
 
-Netlify publishes only the generated `dist/` folder. It contains the homepage, catalogue, one readable page per visible cake, images, sitemap, and not-found page. The build uses Python and Jinja templates to create these files; no server or backend runs on the deployed site. WhatsApp order links include the live cake page URL.
+Netlify publishes only the generated `dist/` folder. It contains the homepage, catalogue, one readable page per visible cake, images, sitemap, and not-found page. The build uses Python and Jinja templates to create these files; no server or backend runs on the deployed site. Each catalogue card can open WhatsApp directly with that cake's name, price, and page link in the message.
 
 ## Update the catalogue from a price list
 
@@ -23,11 +23,11 @@ For a photo, copy the image into `data/images/` and set its filename in the cake
 
 ```json
 {
-  "name": "Chocolate Drip Celebration",
-  "slug": "chocolate-drip-celebration",
-  "category": "Birthday",
-  "description": "Rich chocolate cake finished with a glossy drip.",
-  "price": 450,
+  "name": "Large Cake · 2 Layers · 6 Inches",
+  "slug": "large-cake-2-layers-6-inches",
+  "category": "Large Cakes",
+  "description": "6-inch cake with 2 layers. Choose the design and flavour with the baker.",
+  "price": 500,
   "featured": true,
   "visible": true,
   "image": "chocolate-drip.webp"

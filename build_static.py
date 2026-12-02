@@ -98,6 +98,8 @@ def main():
         cake["id"] = index
         cake["category"] = cake.get("category", "Other")
     visible_cakes = [cake for cake in cakes if cake.get("visible", True)]
+    for cake in visible_cakes:
+        cake["whatsapp_url"] = whatsapp_link(settings, cake)
 
     env = Environment(
         loader=FileSystemLoader(TEMPLATES),

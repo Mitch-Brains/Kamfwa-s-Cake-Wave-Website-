@@ -25,13 +25,38 @@ class StaticBuildTests(unittest.TestCase):
         cakes = json.loads((ROOT / "data/cakes.json").read_text(encoding="utf-8"))
         visible = [cake for cake in cakes if cake.get("visible", True)]
         self.assertGreaterEqual(len(visible), 10)
-        cake = next(c for c in visible if c["slug"] == "chocolate-drip-celebration")
+        cake = next(c for c in visible if c["slug"] == "large-cake-2-layers-6-inches")
         page = ROOT / "dist" / "cakes" / cake["slug"] / "index.html"
         html = page.read_text(encoding="utf-8")
         self.assertIn(cake["name"], html)
         self.assertIn("https://wa.me/260777041165?text=", html)
         self.assertIn(cake["slug"], html)
-        self.assertIn('data-cake-name="Chocolate Drip Celebration"', html)
+        self.assertIn('data-cake-name="Large Cake · 2 Layers · 6 Inches"', html)
+
+    def test_prices_match_the_owner_price_list(self):
+        cakes = json.loads((ROOT / "data/cakes.json").read_text(encoding="utf-8"))
+        prices = {cake["slug"]: cake["price"] for cake in cakes}
+        self.assertEqual(prices["large-cake-2-layers-6-inches"], 500)
+        self.assertEqual(prices["large-cake-3-layers-6-inches"], 600)
+        self.assertEqual(prices["large-cake-4-layers-6-inches"], 750)
+        self.assertEqual(prices["large-cake-2-layers-8-inches"], 650)
+        self.assertEqual(prices["large-cake-3-layers-8-inches"], 1000)
+        self.assertEqual(prices["bento-cake-1-layer-4-5-inches"], 250)
+        self.assertEqual(prices["bento-cake-1-layer-5-inches-2-cupcakes"], 280)
+        self.assertEqual(prices["bento-cake-5-cupcakes"], 400)
+        self.assertEqual(prices["bento-cake-8-cupcakes"], 500)
+        self.assertEqual(prices["cupcake-box-4"], 150)
+        self.assertEqual(prices["cupcake-box-6"], 180)
+        self.assertEqual(prices["cupcake-box-12"], 280)
+
+    def test_catalogue_whatsapp_button_identifies_the_selected_cake(self):
+        catalogue = (ROOT / "dist/cakes/index.html").read_text(encoding="utf-8")
+        slug = "large-cake-2-layers-6-inches"
+        self.assertIn('class="mini-order cake-whatsapp"', catalogue)
+        self.assertIn(f'data-cake-slug="{slug}"', catalogue)
+        self.assertIn("https://wa.me/260777041165?text=", catalogue)
+        self.assertIn(f"Cake%20page%3A%20http%3A//127.0.0.1%3A8000/cakes/{slug}", catalogue)
+        self.assertIn("window.location.origin", (ROOT / "static/js/site.js").read_text(encoding="utf-8"))
 
     def test_netlify_build_and_seo_artifacts(self):
         self.assertTrue((ROOT / "netlify.toml").is_file())

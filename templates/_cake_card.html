@@ -5,5 +5,5 @@
   </a>
   <div class="cake-info"><div><span class="eyebrow">{{ cake.category }}</span><h3><a href="{{ url_for('cake_detail', slug=cake.slug) }}">{{ cake.name }}</a></h3></div><span class="cake-price">{{ cake.price|money }}</span></div>
   <p class="cake-description">{{ cake.description }}</p>
-  <div class="cake-actions"><a class="text-link" href="{{ url_for('cake_detail', slug=cake.slug) }}">View cake <span>↗</span></a><a class="mini-order" href="{{ url_for('cake_detail', slug=cake.slug) }}">Enquire <span>→</span></a></div>
+  <div class="cake-actions"><a class="text-link" href="{{ url_for('cake_detail', slug=cake.slug) }}">View cake <span>↗</span></a><a class="mini-order cake-whatsapp" data-cake-name="{{ cake.name }}" data-cake-price="{{ cake.price|money }}" data-cake-slug="{{ cake.slug }}" href="{{ cake.whatsapp_url }}" target="_blank" rel="noopener">WhatsApp <span>↗</span></a></div>
 </article>
